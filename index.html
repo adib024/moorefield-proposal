@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<title>AiGENiQ — AI Readiness Assessment | Moorfield Group</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;family=Space+Grotesk:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --cyan:   #00FFFF;
+  --green:  #A7F432;
+  --black:  #000000;
+  --white:  #FFFFFF;
+  --g10:    #1a1a1a;
+  --g20:    #2d2d2d;
+  --g40:    #555555;
+  --g60:    #888888;
+  --g80:    #cccccc;
+  --g90:    #e8e8e8;
+  --g95:    #f5f5f5;
+  --l1c:    #e11d48;
+  --l2c:    #f97316;
+  --l3c:    #eab308;
+  --l4c:    #22c55e;
+  --l5c:    #0ea5e9;
+  --warn:   #f59e0b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--white);color:var(--black);font-size:14px;line-height:1.6}
+
+/* ── VIEW TOGGLE ── */
+
+/* ── HEADER ── */
+.header{background:var(--black);padding:22px 40px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.wordmark{font-family:'Space Mono',monospace;font-weight:700;font-size:26px;color:var(--white);letter-spacing:-1px}
+.wordmark .c{color:var(--cyan)}
+.strapline{font-family:'Space Grotesk',sans-serif;font-size:11px;color:var(--g60);margin-top:3px}
+.hdr-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;color:var(--white);text-align:center;letter-spacing:1.5px;text-transform:uppercase}
+.hdr-right{text-align:right}
+.hdr-client{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:16px;color:var(--cyan)}
+.hdr-meta{font-family:'Inter',sans-serif;font-size:11px;color:var(--g60);margin-top:4px;line-height:1.7}
+
+/* ── HERO ── */
+.hero{background:var(--cyan);padding:28px 40px;display:flex;align-items:flex-start;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.hero-left{font-family:'Space Grotesk',sans-serif}
+.hero-lbl{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--g40);margin-bottom:6px}
+.hero-band{font-size:52px;font-weight:900;color:var(--black);line-height:1;letter-spacing:-2px}
+.hero-band-sub{font-size:14px;font-weight:500;color:var(--g40);margin-top:8px}
+.hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hpill{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;padding:5px 14px;border-radius:2px}
+.hp-b{background:var(--black);color:var(--cyan)}
+.hp-g{background:var(--g20);color:var(--green)}
+.hp-ok{background:var(--black);color:var(--green)}
+.hero-right{max-width:520px}
+.hero-summary-lbl{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--g40);margin-bottom:8px}
+.hero-summary-text{font-size:14px;line-height:1.75;color:var(--black)}
+
+/* ── WRAP ── */
+.wrap{max-width:1200px;margin:0 auto;padding:36px 32px}
+.mb32{margin-bottom:32px}
+.mb24{margin-bottom:24px}
+
+/* ── SECTION LABEL ── */
+.slabel{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--g60);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--g90)}
+
+/* ── SUMMARY PAGE ── */
+.summary-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--g90);border:1px solid var(--g90);border-radius:4px;overflow:hidden;margin-bottom:32px}
+.sg-cell{background:var(--white);padding:20px 22px}
+.sg-cell.full{grid-column:1/-1;background:var(--black);padding:22px 28px}
+.sg-lbl{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--g60);margin-bottom:6px}
+.sg-val{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:20px;color:var(--black);margin-bottom:4px}
+.sg-note{font-size:12px;color:var(--g40);line-height:1.5}
+.sg-cell.full .sg-lbl{color:var(--g60)}
+.sg-cell.full .sg-val{color:var(--cyan);font-size:18px}
+.sg-cell.full .sg-note{color:var(--g60)}
+.sg-cell.highlight{background:var(--g95);border-left:3px solid var(--cyan)}
+.sg-cell.blocker{background:#fffbeb;border-left:3px solid var(--warn)}
+.sg-cell.positive{background:#f0fdf4;border-left:3px solid var(--l4c)}
+
+/* ── IMPORTANT NOTICE (replacing "Gate fired") ── */
+.notice-block{border-radius:4px;padding:18px 22px;margin-bottom:12px;display:flex;gap:16px;align-items:flex-start;border:1px solid}
+.notice-blocker{background:#fffbeb;border-color:#fde68a;border-left:5px solid var(--warn)}
+.notice-positive{background:#f0fdf4;border-color:#bbf7d0;border-left:5px solid var(--l4c)}
+.notice-icon{font-size:22px;flex-shrink:0;line-height:1.2}
+.notice-title{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:15px;margin-bottom:5px;line-height:1.3}
+.notice-body{font-size:13px;color:var(--g40);line-height:1.65}
+
+/* ── HOW TO READ ── */
+.howto{background:var(--black);border-radius:4px;padding:28px 32px;margin-bottom:32px}
+.howto-title{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:6px}
+.howto-intro{font-size:13px;color:var(--g60);margin-bottom:18px;line-height:1.6}
+.howto-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--g20);margin-bottom:20px}
+.hl{background:var(--g10);padding:14px 15px}
+.hl-badge{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;padding:3px 8px;border-radius:2px;display:inline-block;margin-bottom:8px}
+.hl-l1{background:var(--l1c);color:white}.hl-l2{background:var(--l2c);color:white}
+.hl-l3{background:var(--l3c);color:var(--black)}.hl-l4{background:var(--l4c);color:var(--black)}
+.hl-l5{background:var(--l5c);color:white}
+.hl-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;color:var(--white);margin-bottom:5px}
+.hl-desc{font-size:11px;color:var(--g60);line-height:1.5}
+.bands-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--g20)}
+.band-cell{background:var(--g10);padding:12px 15px}
+.band-name{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:13px;margin-bottom:4px}
+.band-n1{color:var(--l2c)}.band-n2{color:var(--l3c)}.band-n3{color:var(--cyan)}.band-n4{color:var(--green)}
+.band-levels{font-family:'Space Mono',monospace;font-size:10px;color:var(--g60);margin-bottom:5px}
+.band-desc{font-size:11px;color:var(--g60);line-height:1.5}
+.band-you{font-family:'Space Mono',monospace;font-size:10px;background:var(--cyan);color:var(--black);padding:2px 8px;border-radius:2px;display:inline-block;margin-top:6px;font-weight:700}
+
+/* ── CONTEXT STRIP ── */
+.cstrip{border:1px solid var(--g90);border-radius:4px;padding:13px 20px;margin-bottom:28px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--g95)}
+.clbl{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;color:var(--g60);text-transform:uppercase;letter-spacing:.8px;margin-right:2px}
+.ctag{font-family:'Inter',sans-serif;font-size:12px;padding:4px 12px;border-radius:2px;font-weight:500}
+.ct-b{background:var(--black);color:var(--white)}
+.ct-c{background:var(--cyan);color:var(--black);font-weight:700}
+.ct-g{background:var(--green);color:var(--black);font-weight:700}
+.ct-n{background:var(--white);color:var(--g60);border:1px dashed var(--g80)}
+.cdiv{width:1px;height:20px;background:var(--g90);flex-shrink:0}
+
+/* ── MATURITY BAR CHART ── */
+.bar-chart{border:1px solid var(--g90);border-radius:4px;overflow:hidden;margin-bottom:28px}
+.bar-row{display:grid;grid-template-columns:180px 1fr 100px;align-items:center;padding:0;border-bottom:1px solid var(--g90)}
+.bar-row:last-child{border-bottom:none}
+.bar-row:hover{background:var(--g95)}
+.bar-dim-name{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;color:var(--black);padding:14px 16px;line-height:1.3}
+.bar-dim-num{display:block;font-family:'Space Mono',monospace;font-size:10px;color:var(--g60);font-weight:400;margin-bottom:2px}
+.bar-track-wrap{padding:0 16px}
+.bar-track{background:var(--g90);border-radius:2px;height:10px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:2px;transition:width .6s ease}
+.bf-l1{background:var(--l1c)}.bf-l2{background:var(--l2c)}
+.bf-l3{background:var(--l3c)}.bf-l4{background:var(--l4c)}.bf-l5{background:var(--l5c)}
+.bar-markers{display:flex;justify-content:space-between;margin-top:4px}
+.bar-marker{font-family:'Space Mono',monospace;font-size:9px;color:var(--g80)}
+.bar-score{padding:14px 16px;text-align:right}
+.bs-badge{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;padding:3px 9px;border-radius:2px;display:inline-block}
+.bs-l1{background:#fef2f2;color:var(--l1c)}.bs-l2{background:#fff7ed;color:#c2410c}
+.bs-l3{background:#fefce8;color:#854d0e}.bs-l4{background:#f0fdf4;color:#166534}
+.bs-l5{background:#f0f9ff;color:#0369a1}
+.bar-chart-header{display:grid;grid-template-columns:180px 1fr 100px;background:var(--black);padding:8px 0}
+.bch-l{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--g60);padding:0 16px}
+.bch-c{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--g60);padding:0 16px}
+.bch-r{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--g60);padding:0 16px;text-align:right}
+.scale-labels{display:grid;grid-template-columns:180px 1fr 100px;padding:4px 0 0;margin-bottom:2px}
+.scale-inner{padding:0 16px;display:flex;justify-content:space-between}
+.scale-lbl{font-family:'Space Mono',monospace;font-size:9px;color:var(--g60)}
+
+/* ── DIMENSION CARDS ── */
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px}
+.dcard{background:var(--white);border:1px solid var(--g90);border-radius:4px;padding:22px;border-top:5px solid}
+.dcard.l1{border-top-color:var(--l1c)}.dcard.l2{border-top-color:var(--l2c)}
+.dcard.l3{border-top-color:var(--l3c)}.dcard.l4{border-top-color:var(--l4c)}
+.dcard.l5{border-top-color:var(--l5c)}.dcard.ins{border-top-color:var(--g60)}
+.dnum{font-family:'Space Mono',monospace;font-size:10px;color:var(--g60);font-weight:700;letter-spacing:.5px;margin-bottom:2px}
+.dname{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:15px;color:var(--black);margin-bottom:10px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.badge{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;padding:3px 8px;border-radius:2px}
+.bl1{background:#fef2f2;color:var(--l1c)}.bl2{background:#fff7ed;color:#c2410c}
+.bl3{background:#fefce8;color:#854d0e}.bl4{background:#f0fdf4;color:#166534}
+.bl5{background:#f0f9ff;color:#0369a1}.bins{background:var(--g95);color:var(--g60)}
+.bch{background:#dcfce7;color:#166534}.bcm{background:#fef3c7;color:#92400e}
+.bci{background:var(--g95);color:var(--g60)}
+.lm-box{background:var(--g95);border-radius:2px;padding:10px 13px;margin-bottom:12px;font-size:12.5px;color:var(--g40);line-height:1.55;border-left:3px solid}
+.lm-l1{border-color:var(--l1c)}.lm-l2{border-color:var(--l2c)}
+.lm-l3{border-color:var(--l3c)}.lm-l4{border-color:var(--l4c)}
+.lm-l5{border-color:var(--l5c)}.lm-ins{border-color:var(--g60)}
+.lm-pre{font-family:'Space Mono',monospace;font-weight:700;font-size:9px;text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:4px;color:var(--g60)}
+.elbl{font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;color:var(--g60);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.evlist{list-style:none;padding:0;margin-bottom:12px}
+.evlist li{font-size:12.5px;color:var(--g20);padding:5px 0 5px 16px;position:relative;line-height:1.55;border-bottom:1px solid var(--g95)}
+.evlist li:last-child{border-bottom:none}
+.evlist li::before{content:'"';position:absolute;left:0;color:var(--cyan);font-weight:900;font-size:16px;line-height:1.1;font-family:'Space Mono',monospace}
+.dsum{font-size:13px;color:var(--g20);border-top:2px solid var(--g95);padding-top:10px;margin-bottom:10px;line-height:1.65}
+/* Internal only drill questions */
+
+/* ── ROADMAP ── */
+.rmgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;margin-bottom:28px;border:1px solid var(--g90);border-radius:4px;overflow:hidden}
+.rmcol{}
+.rmhead{padding:16px 20px;font-family:'Space Mono',monospace;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.rmt{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:500;opacity:.7;margin-top:3px;letter-spacing:0}
+.cn .rmhead{background:var(--black);color:var(--cyan)}
+.cx .rmhead{background:var(--g20);color:var(--green)}
+.cl .rmhead{background:var(--g40);color:var(--white)}
+.cn{border-right:1px solid var(--g90)}.cx{border-right:1px solid var(--g90)}
+.rmcards{display:flex;flex-direction:column;gap:0;padding:16px;background:var(--g95)}
+.rmc{background:var(--white);border-radius:3px;padding:16px;margin-bottom:10px;border:1px solid var(--g90)}
+.rmc:last-child{margin-bottom:0}
+.rmc.flagged{border-left:4px solid var(--warn)}
+.rct{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;color:var(--black);margin-bottom:6px;display:flex;align-items:flex-start;gap:6px;line-height:1.4}
+.rcd{font-size:12.5px;color:var(--g40);margin-bottom:10px;line-height:1.6}
+.rcm{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.rctag{font-family:'Space Mono',monospace;font-size:10px;padding:2px 7px;border-radius:2px;font-weight:700;background:var(--g95);color:var(--g40);border:1px solid var(--g90)}
+.rcown{font-family:'Space Mono',monospace;font-size:10px;padding:2px 7px;border-radius:2px;font-weight:700;background:var(--black);color:var(--cyan)}
+.rcw{font-size:12px;color:var(--g40);font-style:italic;border-top:1px solid var(--g95);padding-top:8px;line-height:1.5}
+
+/* ── OPPORTUNITIES ── */
+.oppsec{background:var(--black);border-radius:4px;padding:32px;margin-bottom:28px}
+.opp-head{font-family:'Space Mono',monospace;font-weight:700;font-size:22px;color:var(--cyan);margin-bottom:4px;letter-spacing:-1px}
+.opp-sub{font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--g60);margin-bottom:22px;line-height:1.5}
+.oppgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.oppc{background:var(--g10);border-radius:3px;padding:18px;border-top:3px solid var(--cyan)}
+.oppc.og{border-top-color:var(--green)}
+.oppsvc{font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:14px;color:var(--white);margin-bottom:10px}
+.opl{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--g60);margin-bottom:4px}
+.opl-g{color:var(--green)}
+.oppp{font-size:12.5px;color:var(--g60);margin-bottom:10px;line-height:1.55}
+.oppo{font-size:12.5px;color:var(--g80);margin-bottom:12px;line-height:1.55}
+.urg{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;padding:3px 10px;border-radius:2px;letter-spacing:.5px}
+.uh{background:var(--l1c);color:white}
+.um{background:var(--g20);color:var(--green)}
+.ul{background:var(--g20);color:var(--g60)}
+
+/* ── GAPS TABLE ── */
+.gtbl-wrap{border:1px solid var(--g90);border-radius:4px;overflow:hidden;margin-bottom:28px}
+.gtbl-intro{background:var(--black);padding:16px 20px;font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--g60);line-height:1.6}
+.gtbl-intro strong{color:var(--cyan)}
+.gtbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.gtbl th{background:var(--g10);color:var(--white);font-family:'Space Grotesk',sans-serif;font-weight:700;padding:10px 14px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.8px}
+.gtbl th:first-child{color:var(--cyan)}
+.gtbl td{padding:12px 14px;border-bottom:1px solid var(--g95);vertical-align:top;line-height:1.55}
+.gtbl tr:last-child td{border:none}
+.gtbl tr:hover td{background:var(--g95)}
+.p1 td{border-left:3px solid var(--l1c)}.p2 td{border-left:3px solid var(--l2c)}.p3 td{border-left:3px solid var(--g80)}
+.p1 td:not(:first-child){border-left:none}.p2 td:not(:first-child){border-left:none}.p3 td:not(:first-child){border-left:none}
+.gdim{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--black)}
+.gwhy{color:var(--g40)}
+.gq{color:var(--g20);font-style:italic}
+
+/* ── FOOTER ── */
+.footer{background:var(--cyan);padding:24px 40px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:20px}
+.fbrand{font-family:'Space Mono',monospace;font-weight:700;font-size:20px;color:var(--black);letter-spacing:-1px;margin-bottom:4px}
+.fmeta{font-family:'Space Grotesk',sans-serif;font-size:12px;color:var(--g40);line-height:1.8}
+.fdis{max-width:560px;font-family:'Inter',sans-serif;font-size:11px;color:var(--g40);line-height:1.7}
+
+/* ── SECTION DIVIDER ── */
+.sec-divider{background:var(--black);margin:0;padding:28px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.sec-divider-left{}
+.sec-num{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--g40);margin-bottom:4px}
+.sec-title{font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:24px;color:var(--white);letter-spacing:-1px}
+.sec-sub{font-family:'Inter',sans-serif;font-size:13px;color:var(--g60);margin-top:5px;line-height:1.5}
+.sec-nav{display:flex;gap:8px;flex-wrap:wrap}
+.sec-nav a{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;padding:7px 14px;border-radius:2px;text-decoration:none;letter-spacing:.3px;transition:all .15s;border:1px solid var(--g40);color:var(--g60)}
+.sec-nav a:hover{background:var(--cyan);color:var(--black);border-color:var(--cyan)}
+
+.sec-one-label{background:var(--cyan);padding:8px 40px;display:flex;align-items:center;gap:12px}
+.sec-one-label-text{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--black)}
+.sec-one-label-sub{font-family:'Space Grotesk',sans-serif;font-size:12px;color:var(--g40)}
+
+/* ── PRINT ── */
+@media print{
+  body{background:white}
+  .wrap{padding:16px}
+  .oppsec,.header,.hero,.footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media(max-width:900px){
+  .header{grid-template-columns:1fr;text-align:center}
+  .hdr-right{text-align:center}
+  .hero{flex-direction:column}
+  .summary-grid{grid-template-columns:1fr}
+  .dgrid,.rmgrid,.oppgrid,.howto-grid,.bands-row{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:130px 1fr 80px}
+  .wrap{padding:20px 14px}
+  .footer{flex-direction:column;padding:20px 24px}
+}
+</style>
+</head>
+<body>
+<!-- ════ VIEW TOGGLE ════ -->
+
+<!-- ════ HEADER ════ -->
+<div class="header">
+<div>
+<div class="wordmark">Ai<span class="c">GEN</span>iQ</div>
+<div class="strapline">Making AI work for you.</div>
+</div>
+<div class="hdr-title">AI Readiness<br/>Assessment</div>
+<div class="hdr-right">
+<div class="hdr-client">Moorfield Group Ltd</div>
+<div class="hdr-meta">
+      Prepared by: Anshul Kapoor, Founder<br/>
+      Meeting date: 23 February 2026<br/>
+      aigeniq.ai
+    </div>
+</div>
+</div>
+<!-- ════ HERO ════ -->
+<div class="hero">
+<div class="hero-left">
+<div class="hero-lbl">Overall AI Maturity</div>
+<div class="hero-band">Building.</div>
+<div class="hero-band-sub">Predominantly Developing · Two bright spots at Structured · All 8 dimensions assessed</div>
+<div class="hero-pills">
+<span class="hpill hp-b">8 / 8 dimensions assessed</span>
+<span class="hpill hp-ok">Governance policy ✓ in place</span>
+<span class="hpill hp-g">1 data blocker identified</span>
+</div>
+</div>
+<div class="hero-right">
+<div class="hero-summary-lbl">In plain English</div>
+<div class="hero-summary-text">Moorfield's MD is strategically ahead of his organisation when it comes to AI — the conviction is genuine and the direction is clear. A formal group AI policy is in place, which puts Moorfield ahead of most comparable businesses. The main blocker is structural: data is fragmented across systems that can't communicate, which limits what's possible until addressed. The biggest immediate opportunity is in sales and marketing, where there is an early adopter in the team and a clear case to make to the group board.</div>
+<div style="margin-top:14px;padding:12px 16px;background:rgba(0,0,0,0.15);border-radius:3px;border-left:3px solid var(--black);font-size:12px;color:var(--g40);line-height:1.65;font-family:'Inter',sans-serif"><strong style="color:var(--black);font-family:'Space Grotesk',sans-serif">About this report.</strong> This is a first-impression view based on a single conversation — not a substitute for a full assessment. The AiGENiQ Readiness Platform produces a fully evidenced, question-driven assessment with verified scores. This report exists to identify where to focus that conversation and what matters most to explore next.</div>
+</div>
+</div>
+<!-- ════ SECTION 1 LABEL ════ -->
+<div class="sec-one-label">
+<div class="sec-one-label-text">Section 1 — Executive Summary</div>
+<div class="sec-one-label-sub">Start here. Everything you need on one page. The full detail is in Section 2 below.</div>
+</div>
+<div class="wrap">
+<!-- ════ AT A GLANCE SUMMARY ════ -->
+<div class="mb32">
+<div class="slabel">At a Glance — Key Points from This Assessment</div>
+<div class="summary-grid">
+<div class="sg-cell highlight">
+<div class="sg-lbl">Overall Maturity</div>
+<div class="sg-val">Building</div>
+<div class="sg-note" style="margin-bottom:8px"><strong style="color:#000">What this means:</strong> Moorfield is making genuine progress — the intent is there and early adoption has started. The foundations are beginning to form but are not yet consistent or joined up across the team. This is a normal and healthy place to be at this stage of an AI journey. The question now is how to accelerate.</div>
+<div class="sg-note" style="font-style:italic">There are four stages in total: Exploring → <strong>Building</strong> → Scaling → Leading.</div>
+</div>
+<div class="sg-cell highlight">
+<div class="sg-lbl">Dimensions Assessed</div>
+<div class="sg-val">8 of 8</div>
+<div class="sg-note" style="margin-bottom:8px"><strong style="color:#000">What this means:</strong> This assessment covers eight areas of the business — from leadership intent to data, technology, people and governance. All eight had enough information from our conversation to form a clear view. Nothing was left unexamined.</div>
+<div class="sg-note" style="font-style:italic">6 areas assessed with high confidence · 2 with medium confidence — those areas have follow-up questions flagged.</div>
+</div>
+<div class="sg-cell highlight">
+<div class="sg-lbl">Strongest Areas</div>
+<div class="sg-val">Governance &amp; Leadership</div>
+<div class="sg-note">The group AI policy is live and tiered. Jamie's strategic intent is clear and credible. Both rated Structured.</div>
+</div>
+<div class="sg-cell blocker">
+<div class="sg-lbl">Most Important Action Right Now</div>
+<div class="sg-val">Data Audit</div>
+<div class="sg-note">Data is fragmented across disconnected systems — this limits what AI can do until resolved. The CFO is manually reconciling data that should be automated. This needs to run in parallel with everything else.</div>
+</div>
+<div class="sg-cell positive">
+<div class="sg-lbl">Biggest Near-Term Opportunity</div>
+<div class="sg-val">Sales &amp; Marketing AI</div>
+<div class="sg-note">An early adopter (Russ) is already in place. ICP definition, AI-assisted outbound prospecting, and Copilot activation could deliver visible results within 90 days — and is the easiest AI win to justify to the group board.</div>
+</div>
+<div class="sg-cell positive">
+<div class="sg-lbl">Key Competitive Risk</div>
+<div class="sg-val">Tender-only selling</div>
+<div class="sg-note">The current reactive, inbound-only sales model is losing ground. Competitors are undercutting on price. AI-powered proactive outreach to the right customers is the fastest way to shift positioning without adding headcount.</div>
+</div>
+<div class="sg-cell full">
+<div class="sg-lbl">Recommended Next Step with AiGENiQ</div>
+<div class="sg-val">AI Strategy Workshop — before strategy season begins</div>
+<div class="sg-note">Jamie plans to introduce an AI strategy at the next SLT planning cycle. A facilitated half-day session with AiGENiQ before that cycle would produce a structured three-year AI roadmap, SLT-ready and integrated directly into Moorfield's strategy process. Urgent given the timeline.</div>
+</div>
+</div>
+</div>
+</div><!-- /section-1-wrap -->
+<!-- ════ SECTION 2 DIVIDER + JUMP NAV ════ -->
+<div class="sec-divider">
+<div class="sec-divider-left">
+<div class="sec-num">Section 2 of 2</div>
+<div class="sec-title">Full Assessment Detail</div>
+<div class="sec-sub">The evidence, scores, roadmap and opportunities behind the summary above.<br/>Dip into whichever section is most relevant — you don't need to read this cover to cover.</div>
+</div>
+<div class="sec-nav">
+<a href="#how-to-read">How to Read</a>
+<a href="#notices">Key Findings</a>
+<a href="#dimensions">Dimension Scores</a>
+<a href="#roadmap">Roadmap</a>
+<a href="#opportunities">How We Can Help</a>
+
+</div>
+</div>
+<div class="wrap">
+<!-- ════ HOW TO READ ════ -->
+<div class="mb32" id="how-to-read">
+<div class="slabel">How to Read This Report — Understanding the Scores</div>
+<div class="howto">
+<div class="howto-title">The 5 Maturity Levels</div>
+<div class="howto-intro">This report uses five broad categories to describe where each area of the business sits today — based on what came up in conversation, not a formal scored assessment. Think of these as a consultant's first-impression view, not a precise measurement. A full AiGENiQ Platform assessment would verify and evidence these with structured questions. Here is what each category means in plain English.</div>
+<div class="howto-grid">
+<div class="hl">
+<span class="hl-badge hl-l1">1 — Early Stage</span>
+<div class="hl-name">Early Stage</div>
+<div class="hl-desc">No structured approach. Individuals acting alone or not at all. Reactive rather than planned. No shared tools.</div>
+</div>
+<div class="hl">
+<span class="hl-badge hl-l2">2 — Developing</span>
+<div class="hl-name">Developing</div>
+<div class="hl-desc">Some tools in use but not joined up. Inconsistent across the team. Individuals finding their own way without a shared approach.</div>
+</div>
+<div class="hl">
+<span class="hl-badge hl-l3">3 — Structured</span>
+<div class="hl-name">Structured</div>
+<div class="hl-desc">A defined approach exists and is being followed consistently in at least one area. Moving from individual to team-level adoption.</div>
+</div>
+<div class="hl">
+<span class="hl-badge hl-l4">4 — Integrated</span>
+<div class="hl-name">Integrated</div>
+<div class="hl-desc">AI is embedded across multiple workflows. Results are being tracked. The approach is being actively refined.</div>
+</div>
+<div class="hl">
+<span class="hl-badge hl-l5">5 — Leading</span>
+<div class="hl-name">Leading</div>
+<div class="hl-desc">AI is a genuine strategic advantage. Continuous improvement. Competitors without this capability are at a measurable disadvantage.</div>
+</div>
+</div>
+<div style="margin-bottom:12px;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;color:var(--cyan);letter-spacing:1px;text-transform:uppercase">The 4 Overall Maturity Bands — Where Does Moorfield Sit?</div>
+<div class="bands-row">
+<div class="band-cell">
+<div class="band-name band-n1">Exploring</div>
+<div class="band-levels">Mostly Early Stage–Developing</div>
+<div class="band-desc">Curiosity and early experimentation. No structured approach yet. AI is an idea, not a programme.</div>
+</div>
+<div class="band-cell">
+<div class="band-name band-n2">Building</div>
+<div class="band-levels">Mix of Developing–Structured</div>
+<div class="band-desc">Some structure is emerging. Early adopters exist. Key foundations need strengthening before scaling.</div>
+<div class="band-you">← Moorfield is here</div>
+</div>
+<div class="band-cell">
+<div class="band-name band-n3">Scaling</div>
+<div class="band-levels">Mostly Structured–Integrated</div>
+<div class="band-desc">Structured, team-wide adoption in multiple areas. AI is delivering measurable results. Expanding further.</div>
+</div>
+<div class="band-cell">
+<div class="band-name band-n4">Leading</div>
+<div class="band-levels">Integrated–Leading</div>
+<div class="band-desc">AI is a core strategic asset. Continuous improvement. Delivering competitive advantage that others cannot easily match.</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ════ IMPORTANT NOTICES ════ -->
+<div class="mb32" id="notices">
+<div class="slabel">Important Findings — Read Before the Recommendations</div>
+<div class="notice-block notice-blocker">
+<div class="notice-icon">⚠️</div>
+<div>
+<div class="notice-title">Data Fragmentation is Blocking Moorfield's Biggest AI Opportunities</div>
+<div class="notice-body">Moorfield has significant amounts of data, but it is spread across systems that cannot communicate with each other. The system that tracks components and materials does not connect to the financial reporting system — so the CFO has to manually reconcile the two in Excel to get matching numbers. The sales pipeline has data quality issues. Legacy software exists in silos across the business.<br/><br/>
+<strong>Why this matters:</strong> AI tools that analyse business data — sales forecasting, pipeline scoring, customer intelligence, demand planning — cannot produce reliable results if the underlying data is fragmented and inconsistent. Any AI built on this foundation will give you unreliable outputs.<br/><br/>
+<strong>What needs to happen:</strong> A structured data audit should begin now, running in parallel with other AI initiatives — not as a blocker to everything else. Until this is addressed, recommendations in this report that involve AI analysing Moorfield's business data should be treated as medium-term, not immediate.</div>
+</div>
+</div>
+<div class="notice-block notice-positive" style="margin-top:10px">
+<div class="notice-icon">✅</div>
+<div>
+<div class="notice-title">Two Key Foundations Are Already in Place — Moorfield Can Move Faster Than Most</div>
+<div class="notice-body">Many businesses at this stage are held back by two things that Moorfield has already addressed: <strong>a formal AI policy</strong> (just rolled out at group level, well-structured and not overly restrictive) and <strong>clear leadership conviction</strong> (Jamie has a strategic, not just curious, view of AI and is planning a formal AI strategy for the next planning cycle). These two foundations being solid means Moorfield can begin implementation work now, without needing to first build the governance and leadership case that others must.</div>
+</div>
+</div>
+</div>
+<!-- ════ CONTEXT STRIP ════ -->
+<div class="mb32">
+<div class="slabel">Company Context</div>
+<div class="cstrip">
+<span class="clbl">Company</span><span class="ctag ct-b">Moorfield Group Ltd</span>
+<span class="cdiv"></span>
+<span class="clbl">Sector</span><span class="ctag ct-b">Scientific / Industrial Equipment — PVD Systems</span>
+<span class="cdiv"></span>
+<span class="clbl">Operations</span><span class="ctag ct-b">Global · UK, Europe, Asia, US</span>
+<span class="cdiv"></span>
+<span class="clbl">Group</span><span class="ctag ct-b">PE-backed · Autonomous P&amp;L</span>
+<span class="cdiv"></span>
+<span class="clbl">Platform</span><span class="ctag ct-c">Microsoft 365</span>
+<span class="cdiv"></span>
+<span class="clbl">Key People</span><span class="ctag ct-b">Jamie Grimshaw — MD</span><span class="ctag ct-b">Russ — Head of Sales</span><span class="ctag ct-b">Penny — Territory Mgr</span>
+<span class="cdiv"></span>
+<span class="clbl">AI Tools in Use</span><span class="ctag ct-g">ChatGPT Paid + Custom GPTs</span><span class="ctag ct-b">Gemini (limited)</span><span class="ctag ct-b">AI Transcription Tool</span>
+<span class="cdiv"></span>
+<span class="clbl">AI Policy</span><span class="ctag ct-g">Group policy rolled out Feb 2026</span>
+<span class="cdiv"></span>
+<span class="clbl">Headcount</span><span class="ctag ct-n">Not confirmed</span>
+</div>
+</div>
+<!-- ════ MATURITY BAR CHART ════ -->
+<div class="mb32">
+<div class="slabel">Readiness at a Glance — All 8 Areas Scored</div>
+<div class="bar-chart">
+<div class="bar-chart-header">
+<div class="bch-l">Area</div>
+<div class="bch-c">← Needs Work                              Strong →</div>
+<div class="bch-r">Score</div>
+</div>
+<div style="display:grid;grid-template-columns:180px 1fr 100px;padding:4px 0 0;background:#111">
+<div></div>
+<div style="padding:0 16px;display:flex;justify-content:space-between">
+<span style="font-family:'Space Mono',monospace;font-size:9px;color:#555">L1</span>
+<span style="font-family:'Space Mono',monospace;font-size:9px;color:#555">L2</span>
+<span style="font-family:'Space Mono',monospace;font-size:9px;color:#555">L3</span>
+<span style="font-family:'Space Mono',monospace;font-size:9px;color:#555">L4</span>
+<span style="font-family:'Space Mono',monospace;font-size:9px;color:#555">L5</span>
+</div>
+<div></div>
+</div>
+<!-- Row: Leadership -->
+<div class="bar-row">
+<div class="bar-dim-name"><span class="bar-dim-num">D1</span>Leadership Intent</div>
+<div class="bar-track-wrap">
+<div class="bar-track"><div class="bar-fill bf-l3" style="width:60%"></div></div>
+</div>
+<div class="bar-score"><span class="bs-badge bs-l3">Structured</span></div>
+</div>
+<!-- Row: Current Usage -->
+<div class="bar-row">
+<div class="bar-dim-name"><span class="bar-dim-num">D2</span>Current AI Usage</div>
+<div class="bar-track-wrap">
+<div class="bar-track"><div class="bar-fill bf-l2" style="width:40%"></div></div>
+</div>
+<div class="bar-score"><span class="bs-badge bs-l2">Developing</span></div>
+</div>
+<!-- Row: Data -->
+<div class="bar-row" style="background:#fffbeb">
+<div class="bar-dim-name"><span class="bar-dim-num">D3</span>Data Foundations ⚠</div>
+<div class="bar-track-wrap">
+<div class="bar-track"><div class="bar-fill bf-l1" style="width:20%"></div></div>
+</div>
+<div class="bar-score"><span class="bs-badge bs-l1">Early Stage</span></div>
+</div>
+<!-- Row: Process -->
+<div class="bar-row">
+<div class="bar-dim-name"><span class="bar-dim-num">D4</span>Process Maturity</div>
+<div class="bar-track-wrap">
+<div class="bar-track"><div class="bar-fill bf-l2" style="width:40%"></div></div>
+</div>
+<div class="bar-score"><span class="bs-badge bs-l2">Developing</span></div>
+</div>
+<!-- Row: Tech -->
+<div class="bar-row">
+<div class="bar-dim-name"><span class="bar-dim-num">D5</span>Tech Stack</div>
+<div class="bar-track-wrap">
+<div class="bar-track"><div class="bar-fill bf-l2" style="width:40%"></div></div>
+</div>
+<div class="bar-score"><span class="bs-badge bs-l2">Developing</span></div>
+</div>
+<!-- Row: People -->
+<div class="bar-row">
+<div class="bar-dim-name"><span class="bar-dim-num">D6</span>People &amp; Change</div>
+<div class="bar-track-wrap">
+<div class="bar-track"><div class="bar-fill bf-l2" style="width:40%"></div></div>
+</div>
+<div class="bar-score"><span class="bs-badge bs-l2">Developing</span></div>
+</div>
+<!-- Row: Governance -->
+<div class="bar-row" style="background:#f0fdf4">
+<div class="bar-dim-name"><span class="bar-dim-num">D7</span>Governance &amp; Risk ✅</div>
+<div class="bar-track-wrap">
+<div class="bar-track"><div class="bar-fill bf-l3" style="width:60%"></div></div>
+</div>
+<div class="bar-score"><span class="bs-badge bs-l3">Structured</span></div>
+</div>
+<!-- Row: ROI -->
+<div class="bar-row">
+<div class="bar-dim-name"><span class="bar-dim-num">D8</span>Measurement &amp; ROI</div>
+<div class="bar-track-wrap">
+<div class="bar-track"><div class="bar-fill bf-l2" style="width:40%"></div></div>
+</div>
+<div class="bar-score"><span class="bs-badge bs-l2">Developing</span></div>
+</div>
+</div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;padding:10px 4px;font-size:11px;color:var(--g60);font-family:'Space Mono',monospace">
+<span style="color:var(--l1c)">■</span> Early Stage — needs immediate attention  
+  <span style="color:var(--l2c)">■</span> Developing — in progress, not yet consistent  
+  <span style="color:var(--l3c)">■</span> Structured — building well  
+  <span style="color:var(--l4c)">■</span> L4 Integrated  
+  <span style="color:var(--l5c)">■</span> L5 Leading
+</div>
+</div>
+<!-- ════ DIMENSION CARDS ════ -->
+<div class="mb32" id="dimensions">
+<div class="slabel">Detailed Dimension Analysis</div>
+<div class="dgrid">
+<!-- D1 -->
+<div class="dcard l3">
+<div class="dnum">DIMENSION 01 — LEADERSHIP INTENT</div>
+<div class="dname">How committed is the leadership to AI?</div>
+<div class="badges"><span class="badge bl3">Structured</span><span class="badge bch">Confidence: High</span></div>
+<div class="lm-box lm-l3"><span class="lm-pre">What this score means for Moorfield</span>Jamie has a clear, strategic view of AI — this is not just curiosity. He has a direction in mind and is actively planning to formalise it at the next strategy cycle. The gap to a higher score is that this conviction has not yet been shared at SLT level and there is no dedicated AI budget or named AI owner below him.</div>
+<div class="elbl">Evidence from this meeting</div>
+<ul class="evlist">
+<li>"I reached the point where I realized we have to double down on this now — if we don't, we're going to be left behind."</li>
+<li>"What I want to build as part of the strategy is an AI strategy. That's the big new thing I want to add to it."</li>
+<li>Half a day at the group MD conference dedicated to AI — group-level signal of strategic priority</li>
+<li>"We're doing bits, but it's not necessarily joined up." — Jamie's own honest self-assessment</li>
+<li>"We haven't really fenced an official budget for AI" — currently managed through existing budgets</li>
+</ul>
+<div class="dsum">Jamie's leadership conviction is a real asset. The remaining gap is converting personal conviction into shared SLT commitment — with a dedicated budget and a named owner. That conversation is planned for the upcoming strategy cycle, which is the right moment to do this properly.</div>
+
+</div>
+<!-- D2 -->
+<div class="dcard l2">
+<div class="dnum">DIMENSION 02 — CURRENT AI USAGE</div>
+<div class="dname">How is AI being used today?</div>
+<div class="badges"><span class="badge bl2">Developing</span><span class="badge bch">Confidence: High</span></div>
+<div class="lm-box lm-l2"><span class="lm-pre">What this score means for Moorfield</span>Meaningful AI usage exists — Jamie is genuinely a power user with multiple custom tools — but usage is entirely individual and unstructured. There is no shared toolset, no consistent approach, and team capability ranges from sophisticated (MD) to basic (email tidying) to none (anxious staff).</div>
+<div class="elbl">Evidence from this meeting</div>
+<ul class="evlist">
+<li>Jamie uses multiple custom GPTs: strategy critique, legal contract review, scientific paper summarisation</li>
+<li>Russ (Head of Sales) uses ChatGPT for emails and ideas — was initially secretive, now more open</li>
+<li>Some team members using native ChatGPT for email tidying — no custom tools or structured approach</li>
+<li>AI meeting transcription tool in use (product name not confirmed)</li>
+<li>Support inbox AI project currently underway — first team-level initiative</li>
+<li>"Some of them are quite scared... they've heard others throwing an email in and saying 'tidy this up.'"</li>
+</ul>
+<div class="dsum">The range of AI capability within Moorfield is wide. The support inbox project is the first structured team-level initiative and will be an important proof point. Moving to Level 3 means defining a shared toolset and consistent approach so AI use is team-wide rather than isolated to a few individuals.</div>
+
+</div>
+<!-- D3 -->
+<div class="dcard l1">
+<div class="dnum">DIMENSION 03 — DATA FOUNDATIONS</div>
+<div class="dname">Is the business data ready for AI?</div>
+<div class="badges"><span class="badge bl1">Early Stage</span><span class="badge bch">Confidence: High</span></div>
+<div class="lm-box lm-l1"><span class="lm-pre">What Early Stage means for Moorfield — and why this is the most important finding</span>Data is fragmented across systems that don't communicate. AI tools can only be as reliable as the data they work with. Until the core data landscape is improved, any AI that analyses Moorfield's business data will produce unreliable results. This is the most critical constraint in the entire assessment.</div>
+<div class="elbl">Evidence from this meeting</div>
+<ul class="evlist">
+<li>"We have a lot of data, but nothing targeted to each other. There's not a lot of integration."</li>
+<li>The materials/components system and the finance system don't communicate — the CFO manually reconciles them in Excel to make the numbers match</li>
+<li>"Lots of antiquated pieces of software that aren't great and aren't well maintained."</li>
+<li>Sales data had governance failures — same customer under multiple different names in the system (now partially corrected)</li>
+<li>"Lots of Excel spreadsheets that people put things in" — primary data store for multiple business functions</li>
+<li>Sales pipeline described as a tool where "we don't really do much with it" — deals sitting dormant</li>
+</ul>
+<div class="dsum">Moorfield has 30 years of business data that has never been organised into a form useful for decision-making. The CFO's time is being consumed by work that should not need to exist. A focused data audit and consolidation project can make significant progress quickly — and directly freeing up the CFO is itself a measurable early win.</div>
+
+</div>
+<!-- D4 -->
+<div class="dcard l2">
+<div class="dnum">DIMENSION 04 — PROCESS MATURITY</div>
+<div class="dname">Are business processes documented and followed?</div>
+<div class="badges"><span class="badge bl2">Developing</span><span class="badge bch">Confidence: High</span></div>
+<div class="lm-box lm-l2"><span class="lm-pre">What this score means for Moorfield</span>More process documentation exists here than in many comparable businesses — the Design &amp; Validation Process document exists, the sales output sheet exists. But processes are not being followed consistently, and the documentation itself is not fit for purpose. The gap between "we have a process" and "people actually use it" is wide.</div>
+<div class="elbl">Evidence from this meeting</div>
+<ul class="evlist">
+<li>The Design &amp; Validation Process (DVP) document exists but "it's complex, it's really wordy, things get lost in translation"</li>
+<li>Quote-to-order comparison not routinely happening — causing scope creep and margin erosion on bespoke systems</li>
+<li>Meeting culture: no pre-reads, no structured agendas, actions not followed up — "meetings after meetings, but people aren't really doing the work"</li>
+<li>AI transcription introduced to improve meeting notes — partially working</li>
+<li>Support is all email-based with 24–48 hour time-zone gaps per exchange</li>
+<li>Sales process is entirely reactive and inbound — no structured outbound prospecting workflow</li>
+</ul>
+<div class="dsum">There are several named, live process pain points — the DVP friction is causing margin erosion on a current large order; the meeting culture is consuming SLT time. These are the right targets for AI, but in each case the underlying process needs simplifying first. AI automates what exists — it amplifies the good and the bad equally.</div>
+
+</div>
+<!-- D5 -->
+<div class="dcard l2">
+<div class="dnum">DIMENSION 05 — TECHNOLOGY STACK</div>
+<div class="dname">Does the current tech enable or limit AI adoption?</div>
+<div class="badges"><span class="badge bl2">Developing</span><span class="badge bch">Confidence: High</span></div>
+<div class="lm-box lm-l2"><span class="lm-pre">What this score means for Moorfield</span>The Microsoft 365 platform is a genuine asset — tools like Copilot and Power Automate are likely already within the current licensing and could be activated now without additional spend. The constraint is the disconnected back-office stack and the complete absence of remote connectivity in the product systems themselves.</div>
+<div class="elbl">Evidence from this meeting</div>
+<ul class="evlist">
+<li>Microsoft 365 confirmed across the team: Teams, Outlook, Excel in active use</li>
+<li>The group AI policy tiers Copilot as the "enhanced security" option — implying the licensing level supports it</li>
+<li>Separate materials system + separate finance system with no integration between them</li>
+<li>Product systems (PVD machines) have no WiFi or network connectivity — all support must be phone or video</li>
+<li>Chinese AI models explicitly prohibited by policy — rationale: IP risk from counterfeiting</li>
+<li>No evidence of Power Automate, Power BI, or Copilot being actively used</li>
+</ul>
+<div class="dsum">Copilot and Power Automate are likely sitting unused within an existing Microsoft licence — a significant missed opportunity. The product-level intelligence ideas Jamie discussed (embedded AI assistant in the machines) are technically possible but will need a connectivity infrastructure step first, as the machines currently have no network access.</div>
+
+</div>
+<!-- D6 -->
+<div class="dcard l2">
+<div class="dnum">DIMENSION 06 — PEOPLE &amp; CHANGE READINESS</div>
+<div class="dname">How ready is the team for AI adoption?</div>
+<div class="badges"><span class="badge bl2">Developing</span><span class="badge bcm">Confidence: Medium</span></div>
+<div class="lm-box lm-l2"><span class="lm-pre">What this score means for Moorfield</span>There is a clear advocate at the top and at least one early adopter in the sales team. The wider team has not yet been brought on the journey — and there is visible, real anxiety about job security. Without a structured communication and adoption approach, tools deployed into this environment will face resistance rather than uptake.</div>
+<div class="elbl">Evidence from this meeting</div>
+<ul class="evlist">
+<li>Team member on the live support inbox project: "visibly quite panicked... I may as well start looking for a new job now."</li>
+<li>"People were almost embarrassed to be using AI for things" — shame as an early adoption barrier</li>
+<li>Russ was initially using AI secretly, now more open — the journey is happening but slowly</li>
+<li>The SLT has not yet had the AI conversation — "not even had this at SLT level yet"</li>
+<li>Group MD conference dedicated half a day to AI — a positive top-down signal from the group</li>
+<li>No mention of a formal training programme, AI champions, or structured change management plan</li>
+</ul>
+<div class="dsum">This is the dimension most likely to derail individual AI projects if left unaddressed. A team member raised job security concerns in the context of a live project — this needs a direct, proactive response. Getting SLT alignment first, then a structured team communication approach, is the correct sequence. The good news: the early adopters exist and Jamie is the right person to lead this culturally.</div>
+
+</div>
+<!-- D7 -->
+<div class="dcard l3">
+<div class="dnum">DIMENSION 07 — GOVERNANCE &amp; RISK</div>
+<div class="dname">Is AI being used safely and responsibly?</div>
+<div class="badges"><span class="badge bl3">Structured</span><span class="badge bch">Confidence: High</span></div>
+<div class="lm-box lm-l3"><span class="lm-pre">What this score means for Moorfield — a genuine bright spot</span>A formal, tiered, group-level AI policy was just rolled out. This is something many organisations have not achieved even after years of AI tool use. The policy is pragmatic rather than restrictive — the right balance for driving adoption without exposing the business to unnecessary risk. This is what enabled Moorfield to move faster on implementation.</div>
+<div class="elbl">Evidence from this meeting</div>
+<ul class="evlist">
+<li>Group AI policy developed and being rolled out — prompted by the MD conference</li>
+<li>Policy is tiered: paid subscriptions required; Copilot as enhanced-security layer; own-hosted models as highest protection</li>
+<li>Market-sensitive and financial data explicitly prohibited from public AI models</li>
+<li>Chinese AI models (DeepSeek etc.) explicitly banned — rationale: IP risk from observed counterfeiting of Moorfield's own systems</li>
+<li>"It's decent, it's pretty comprehensive, and it's not too restrictive." — Jamie's assessment</li>
+</ul>
+<div class="dsum">The standout positive in this assessment. The policy is live, tiered, and has a business-specific rationale. The gap to Level 4 is confirming the policy is being followed in practice, addressing GDPR and employee data implications that were not discussed, and confirming legal review has taken place.</div>
+
+</div>
+<!-- D8 -->
+<div class="dcard l2">
+<div class="dnum">DIMENSION 08 — MEASUREMENT &amp; ROI</div>
+<div class="dname">Can AI investment be measured and justified?</div>
+<div class="badges"><span class="badge bl2">Developing</span><span class="badge bcm">Confidence: Medium</span></div>
+<div class="lm-box lm-l2"><span class="lm-pre">What this score means for Moorfield</span>Jamie understands what the group board will respond to — order intake and forecast accuracy — and is deliberately sequencing AI investment to build internal credibility. However, no AI-specific measurement baseline has been set, which will make it harder to demonstrate impact in numbers as initiatives are deployed.</div>
+<div class="elbl">Evidence from this meeting</div>
+<ul class="evlist">
+<li>"If I can demonstrate improvements in order intake or pipeline size or accuracy of forecasting — those are easy to sell internally."</li>
+<li>Forecast accuracy named as one of "two massive issues for the group" — a board-level priority</li>
+<li>Business is currently tracking ahead of budget — basic financial KPIs exist at group level</li>
+<li>"We haven't really fenced an official budget for AI" — managed through existing budgets</li>
+<li>No AI-specific KPIs or baselines established yet</li>
+</ul>
+<div class="dsum">The instinct here is right. Establishing a baseline now — before AI tools are deployed — will make the before/after comparison clear and compelling. Forecast accuracy is the highest-leverage target: it is board-level, quantifiable, and directly addressable with better data and AI modelling.</div>
+
+</div>
+</div><!-- /dgrid -->
+<!-- ════ ROADMAP ════ -->
+<div class="mb32" id="roadmap">
+<div class="slabel">Phased Roadmap — What to Do and When</div>
+<div class="rmgrid">
+<div class="rmcol cn">
+<div class="rmhead">NOW<div class="rmt">0–30 days</div></div>
+<div class="rmcards">
+<div class="rmc flagged">
+<div class="rct">⚠️ Data Audit — Map What You Have Before Building on It</div>
+<div class="rcd">Commission a structured audit of Moorfield's data landscape: which systems hold what data, where the duplications are, and what integration options exist. A focused 2–4 week exercise with the right person.</div>
+<div class="rcm"><span class="rctag">D3 DATA</span><span class="rcown">CFO + Ops Lead</span></div>
+<div class="rcw">Every week this isn't addressed, the CFO is still doing manual reconciliation and AI forecasting remains undeliverable. Most important single action in this report.</div>
+</div>
+<div class="rmc">
+<div class="rct">Draft the AI Strategy Framework Before Planning Season</div>
+<div class="rcd">Build a one-page AI strategy framework before strategy season — what Moorfield aims to achieve in Year 1, Year 2, Year 3. Bring to SLT as a discussion paper, not a finished plan.</div>
+<div class="rcm"><span class="rctag">D1 LEADERSHIP</span><span class="rcown">MD — Jamie</span></div>
+<div class="rcw">Getting ahead of this now means the SLT conversation is informed rather than exploratory. Jamie shapes the discussion rather than reacting to questions.</div>
+</div>
+<div class="rmc">
+<div class="rct">Confirm Paid AI Subscriptions Across the Team</div>
+<div class="rcd">Verify everyone using any AI tool is on a paid tier as required by the group policy. Identify anyone on free-tier tools — quick compliance check, not a big project.</div>
+<div class="rcm"><span class="rctag">D7 GOVERNANCE</span><span class="rcown">IT / Ops</span></div>
+<div class="rcw">Free-tier tools may be sending business data to external training datasets. The policy exists — this confirms it's being followed.</div>
+</div>
+</div>
+</div>
+<div class="rmcol cx">
+<div class="rmhead">NEXT<div class="rmt">1–3 months</div></div>
+<div class="rmcards">
+<div class="rmc">
+<div class="rct">Build an ICP-Driven Sales Prospecting Workflow</div>
+<div class="rcd">Define Moorfield's Ideal Customer Profile using historical win/loss data, then build an AI-assisted outbound prospecting workflow — starting with Benelux/Scandinavia where strong distribution already exists.</div>
+<div class="rcm"><span class="rctag">D2 USAGE</span><span class="rctag">D4 PROCESS</span><span class="rcown">Russ — Head of Sales</span></div>
+<div class="rcw">Moorfield is caught between price, technical, and customer engagement leadership. Proactive, targeted outreach to the right customers is the fastest path forward without adding headcount.</div>
+</div>
+<div class="rmc">
+<div class="rct">Redesign DVP Document + Add Quote-to-Order Comparison</div>
+<div class="rcd">Use AI to redesign the Design &amp; Validation Process document into a cleaner format, and add a comparison tool that flags differences between what was quoted and what was ordered.</div>
+<div class="rcm"><span class="rctag">D4 PROCESS</span><span class="rcown">Technical Lead + Sales</span></div>
+<div class="rcw">One large order dispute was mentioned directly in this meeting. The DVP process exists to prevent exactly this. Fixing it directly protects margin on bespoke systems.</div>
+</div>
+<div class="rmc">
+<div class="rct">Run an SLT AI Alignment Session</div>
+<div class="rcd">A structured half-day session with the full SLT — introduce the AI strategy framework, surface concerns, identify which SLT members want to lead specific workstreams.</div>
+<div class="rcm"><span class="rctag">D6 PEOPLE</span><span class="rcown">MD + Facilitator</span></div>
+<div class="rcw">AI strategy cannot succeed without SLT buy-in. Managers who aren't aligned can't handle the job security conversations their teams will raise.</div>
+</div>
+</div>
+</div>
+<div class="rmcol cl">
+<div class="rmhead">LATER<div class="rmt">3–12 months</div></div>
+<div class="rmcards">
+<div class="rmc">
+<div class="rct">Activate Microsoft Copilot Across Core Functions</div>
+<div class="rcd">Once data is more integrated and the team is prepared, activate Copilot for M365 — prioritising Sales, Ops, and R&amp;D. Measure adoption and time savings monthly.</div>
+<div class="rcm"><span class="rctag">D2 USAGE</span><span class="rctag">D5 TECH</span><span class="rcown">IT / Dept Leads</span></div>
+<div class="rcw">Copilot is likely already within the current M365 licence — activating something already paid for. With a prepared team, this becomes a genuine productivity multiplier.</div>
+</div>
+<div class="rmc">
+<div class="rct">Build AI-Powered Pipeline Scoring &amp; Forecast Model</div>
+<div class="rcd">Once CRM data is cleaner and ICP is defined, build a model that scores pipeline deals by close likelihood and generates a more accurate quarterly forecast. Present to the group board.</div>
+<div class="rcm"><span class="rctag">D3 DATA</span><span class="rctag">D8 ROI</span><span class="rcown">MD + Head of Sales</span></div>
+<div class="rcw">Forecast accuracy is an explicit group board priority. A materially better forecast backed by data is the highest-impact AI demonstration to the board.</div>
+</div>
+<div class="rmc">
+<div class="rct">Pilot AI Product Intelligence — Machine-Side</div>
+<div class="rcd">A scoped R&amp;D pilot for an AI knowledge base assistant embedded in Moorfield's product systems — starting with manual/troubleshooting queries, before any real-time monitoring (which needs network infrastructure first).</div>
+<div class="rcm"><span class="rctag">D5 TECH</span><span class="rcown">R&amp;D Lead + MD</span></div>
+<div class="rcw">This is a product differentiation opportunity. An embedded AI assistant reduces support burden, improves customer uptime, and creates a competitive differentiator — especially for bespoke systems.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ════ OPPORTUNITIES ════ -->
+<div class="mb32" id="opportunities">
+<div class="slabel">Where AiGENiQ Can Help</div>
+<div class="oppsec">
+<div class="opp-head">Making AI work for Moorfield.</div>
+<div class="opp-sub">Every opportunity below is grounded in something specific from this meeting. These are not generic suggestions — they are direct responses to what was discussed with Jamie on 23 February 2026.</div>
+<div class="oppgrid">
+<div class="oppc">
+<div class="oppsvc">AI Strategy Workshop</div>
+<div class="opl">What Jamie said</div>
+<div class="oppp">"I want to build an AI strategy for the organization... we've not even had this conversation at SLT level yet. I want to identify what we're going to do in year one, year two, year three."</div>
+<div class="opl opl-g">What AiGENiQ delivers</div>
+<div class="oppo">A facilitated half-day SLT workshop producing a structured three-year AI strategy — with prioritised initiatives, responsible owners, and a Year 1 action plan — ready to integrate into Moorfield's strategy season.</div>
+<span class="urg uh">HIGH URGENCY — Strategy season approaching</span>
+</div>
+<div class="oppc og">
+<div class="oppsvc">Data Foundations Review</div>
+<div class="opl">What Jamie said</div>
+<div class="oppp">"We have a lot of data, but nothing targeted to each other." Two core systems don't connect. The CFO is reconciling manually in Excel. Sales data has naming inconsistencies. This is blocking everything downstream.</div>
+<div class="opl opl-g">What AiGENiQ delivers</div>
+<div class="oppo">A data landscape map, integration options assessment, and prioritised data improvement plan — so AI is built on a reliable foundation. Directly frees up the CFO's time as a measurable early win.</div>
+<span class="urg uh">HIGH URGENCY — Blocking multiple AI initiatives</span>
+</div>
+<div class="oppc og">
+<div class="oppsvc">Process Automation Audit</div>
+<div class="opl">What Jamie said</div>
+<div class="oppp">DVP friction causing live margin erosion. Support inbox consuming time. Meeting culture generating actions that don't get done. "There's a lot of work making numbers match." Multiple live, named pain points.</div>
+<div class="opl opl-g">What AiGENiQ delivers</div>
+<div class="oppo">The top 10 processes mapped against AI automation potential — scored by effort vs. impact — giving Moorfield a sequenced roadmap of exactly what to tackle first and what to defer.</div>
+<span class="urg uh">HIGH URGENCY — Multiple live pain points</span>
+</div>
+<div class="oppc">
+<div class="oppsvc">AI Tool Selection &amp; Implementation — Sales Focus</div>
+<div class="opl">What Jamie said</div>
+<div class="oppp">Sales team is reactive and tender-dependent, losing competitive position. Russ is an early adopter. Jamie wants to demonstrate AI impact on order intake and pipeline quality. Copilot is available but not activated.</div>
+<div class="opl opl-g">What AiGENiQ delivers</div>
+<div class="oppo">ICP definition, AI-assisted prospecting workflow, Copilot activation for proposal drafting, and a pipeline scoring approach — implemented with Russ and delivering measurable results within 90 days.</div>
+<span class="urg uh">HIGH URGENCY — Directly addresses stated priority</span>
+</div>
+<div class="oppc">
+<div class="oppsvc">Team Training &amp; Adoption Programme</div>
+<div class="opl">What Jamie said</div>
+<div class="oppp">"People were almost embarrassed to be using AI." A team member on a live project said "I may as well start looking for a new job now." Adoption is uneven and anxiety is real and visible.</div>
+<div class="opl opl-g">What AiGENiQ delivers</div>
+<div class="oppo">A tailored adoption programme — starting with SLT and cascading through the business — directly addressing job security concerns, identifying internal champions, and giving everyone hands-on practice with the tools relevant to their role.</div>
+<span class="urg um">MEDIUM URGENCY — Needed before wide deployment</span>
+</div>
+<div class="oppc">
+<div class="oppsvc">Ongoing AI Advisory — Retained</div>
+<div class="opl">What Jamie said</div>
+<div class="oppp">"What was right a month ago or yesterday has changed today." Jamie is personally tracking the AI landscape closely but managing an entire business at the same time. The strategy will span multiple years.</div>
+<div class="opl opl-g">What AiGENiQ delivers</div>
+<div class="oppo">Monthly retained advisory — keeping Moorfield's roadmap current as AI evolves, reviewing what's working, adjusting priorities, and flagging new opportunities before they become missed advantages.</div>
+<span class="urg um">MEDIUM URGENCY — Strategic relationship opportunity</span>
+</div>
+<div class="oppc">
+<div class="oppsvc">AI Readiness Deep Dive — Full Assessment</div>
+<div class="opl">What this meeting showed</div>
+<div class="oppp">This preliminary assessment is based on one conversation. Headcount, CRM name, M365 licence tier, system names, and CFO time spend all require deeper investigation to properly scope and price the work.</div>
+<div class="opl opl-g">What AiGENiQ delivers</div>
+<div class="oppo">A full structured assessment including team interviews, system access review, and a benchmarked report — suitable for presenting to the group board to unlock dedicated AI investment budget.</div>
+<span class="urg ul">LOWER URGENCY — Enhances everything else</span>
+</div>
+<div class="oppc">
+<div class="oppsvc">AI Governance &amp; Policy Enhancement</div>
+<div class="opl">What Jamie said</div>
+<div class="oppp">The group policy covers data tiers and tool restrictions, but GDPR, employee data, and legal review were not mentioned. The policy is new and hasn't been tested against real implementation scenarios yet.</div>
+<div class="opl opl-g">What AiGENiQ delivers</div>
+<div class="oppo">A gap analysis against Moorfield-specific risks — global operations, customer data, IP sensitivity — and a set of Moorfield-level policy additions to sit above the group minimum.</div>
+<span class="urg ul">LOWER URGENCY — Foundation is solid</span>
+</div>
+</div>
+</div>
+</div>
+<!-- ════ GAPS TABLE — INTERNAL ONLY ════ -->
+
+</div><!-- /wrap -->
+<!-- ════ NEXT STEP CTA ════ -->
+<div style="background:var(--cyan);padding:48px 40px">
+<div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center">
+<div>
+<div style="font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--g40);margin-bottom:12px">Suggested Next Step</div>
+<div style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:36px;color:var(--black);line-height:1.05;letter-spacing:-1.5px;margin-bottom:16px">AI Strategy<br/>Workshop.</div>
+<div style="font-family:'Inter',sans-serif;font-size:14px;color:var(--g20);line-height:1.75;margin-bottom:20px">You've told us that building an AI strategy is the big new thing you want to add to Moorfield's next planning cycle — and that you haven't yet had that conversation at SLT level. This is the right moment to get ahead of it.<br/><br/>A half-day facilitated session with AiGENiQ, before strategy season begins, would produce a structured three-year AI roadmap — with clear priorities, named owners, and a Year 1 action plan that the SLT can align behind and the group board can understand.</div>
+<div style="font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;color:var(--g40)">Not a presentation. Not a training session.<br/>A working session that produces something you can act on immediately.</div>
+</div>
+<div style="background:var(--black);border-radius:4px;padding:32px">
+<div style="font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--g60);margin-bottom:20px">What the session covers</div>
+<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px">
+<div style="display:flex;gap:12px;align-items:flex-start">
+<span style="font-family:'Space Mono',monospace;font-size:12px;font-weight:700;color:var(--cyan);flex-shrink:0;margin-top:1px">01</span>
+<div style="font-size:13px;color:var(--g80);line-height:1.5"><strong style="color:var(--white);font-family:'Space Grotesk',sans-serif">Where to start</strong> — Agreed priority order for AI initiatives based on impact vs. effort, with the data blocker addressed as a parallel workstream</div>
+</div>
+<div style="display:flex;gap:12px;align-items:flex-start">
+<span style="font-family:'Space Mono',monospace;font-size:12px;font-weight:700;color:var(--cyan);flex-shrink:0;margin-top:1px">02</span>
+<div style="font-size:13px;color:var(--g80);line-height:1.5"><strong style="color:var(--white);font-family:'Space Grotesk',sans-serif">SLT alignment</strong> — The AI conversation your senior team hasn't had yet, structured so that concerns are surfaced and advocates are identified</div>
+</div>
+<div style="display:flex;gap:12px;align-items:flex-start">
+<span style="font-family:'Space Mono',monospace;font-size:12px;font-weight:700;color:var(--cyan);flex-shrink:0;margin-top:1px">03</span>
+<div style="font-size:13px;color:var(--g80);line-height:1.5"><strong style="color:var(--white);font-family:'Space Grotesk',sans-serif">A three-year roadmap</strong> — Year 1, Year 2, Year 3 priorities in a format ready to present to the group board as part of Moorfield's strategy</div>
+</div>
+<div style="display:flex;gap:12px;align-items:flex-start">
+<span style="font-family:'Space Mono',monospace;font-size:12px;font-weight:700;color:var(--cyan);flex-shrink:0;margin-top:1px">04</span>
+<div style="font-size:13px;color:var(--g80);line-height:1.5"><strong style="color:var(--white);font-family:'Space Grotesk',sans-serif">The internal business case</strong> — Framed around the metrics the group board cares about: order intake, forecast accuracy, and pipeline quality</div>
+</div>
+</div>
+<div style="border-top:1px solid var(--g20);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+<div>
+<div style="font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:15px;color:var(--white)">Anshul Kapoor</div>
+<div style="font-family:'Inter',sans-serif;font-size:12px;color:var(--g60);margin-top:2px">Founder, AiGENiQ</div>
+<div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--g60);margin-top:4px">anshul@aigeniq.ai<br/>07970 620 453</div>
+</div>
+<div style="text-align:right">
+<div style="font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--g60);margin-bottom:6px">To arrange a conversation</div>
+<div style="font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:14px;color:var(--cyan)">aigeniq.ai</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ════ FOOTER ════ -->
+<div class="footer">
+<div>
+<div class="fbrand">AiGENiQ</div>
+<div class="fmeta">Making AI work for you.  ·  aigeniq.ai</div>
+<div class="fmeta" style="margin-top:6px">Prepared by: <strong>Anshul Kapoor, Founder</strong></div>
+<div class="fmeta">anshul@aigeniq.ai  ·  07970 620 453</div>
+<div class="fmeta" style="margin-top:6px">Client: Moorfield Group Ltd  ·  Contact: Jamie Grimshaw, MD</div>
+<div class="fmeta">Assessment date: 23 February 2026</div>
+</div>
+<div class="fdis">This assessment is based solely on information shared in a first meeting on 23 February 2026 and represents a preliminary view only. No structured data review, system access, or team interviews were conducted. Findings and recommendations should be validated through a full structured AiGENiQ AI Readiness Review before any implementation decisions are made. AiGENiQ accepts no liability for decisions made solely on the basis of this preliminary assessment.</div>
+</div>
+
+</div></body>
+</html>
